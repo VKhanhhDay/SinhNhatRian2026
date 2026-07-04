@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two Different Worlds, One Shared Sky</title>
+  
+  <!-- Premium Cinematic, Classical & Handwritten Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Cinzel:wght@300;400&family=Dancing+Script:wght@400..700&family=Great+Vibes&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================
+       CSS Variables - Custom Tuning Parameters
+       ========================================== */
+    :root {
+      --boy-right-offset: -2vw; 
+      --girl-left-offset: -1vw; 
+    }
+
+    /* Reset & Master Cinematic Base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      background-color: #060810;
+      font-family: 'Cormorant Garamond', serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+      color: #fffdf2;
+    }
+
+    /* Invisible, Elegant Scroll Track */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060810;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 253, 242, 0.08);
+      border-radius: 3px;
+    }
+
+    /* ==========================================
+       Layer 1: Background Sky Gradient
+       ========================================== */
+    .cinematic-scroll {
+      position: relative;
+      width: 100%;
+      height: 490vh; /* Expanded scrolling space to accommodate the larger letter gracefully */
+      background: linear-gradient(
+        to bottom,
+        #fffdf2 0%,       /* Peak Daylight */
+        #ffdca3 15%,      /* Golden Hour Horizon */
+        #ffa785 35%,      /* Twilight Warm Pink */
+        #656d8a 55%,      /* Muted Periwinkle Transition */
+        #242a42 75%,      /* Deep Cosmic Blue */
+        #0a0c16 100%      /* Absolute Quiet Night */
+      );
+    }
+
+    /* ==========================================
+       Layer 2: Cloud Layer (Painterly, Soft-Blurs)
+       ========================================== */
+    .cloud-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cloud-puff {
+      position: absolute;
+      opacity: 0.18;
+      filter: blur(80px);
+      border-radius: 50%;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .cloud-gold {
+      top: 5vh;
+      right: 10vw;
+      width: 60vw;
+      height: 40vh;
+      background: radial-gradient(circle, #ffdca3 0%, rgba(255, 220, 163, 0) 70%);
+    }
+
+    .cloud-sunset {
+      top: 130vh;
+      left: 15vw;
+      width: 80vw;
+      height: 50vh;
+      background: radial-gradient(circle, #ffa785 0%, rgba(255, 167, 133, 0) 70%);
+      opacity: 0.12;
+    }
+
+    .cloud-navy {
+      bottom: 60vh;
+      left: 5vw;
+      width: 70vw;
+      height: 45vh;
+      background: radial-gradient(circle, #3b4366 0%, rgba(59, 67, 102, 0) 80%);
+      opacity: 0.25;
+    }
+
+    /* ==========================================
+       Layer 3: Ribbon Layer (Winding Silk Guide Paths)
+       ========================================== */
+    .ribbon-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      will-change: transform;
+    }
+    
+    .ribbon-container.back {
+      z-index: 2; /* behind particles and characters */
+    }
+
+    .ribbon-container.mid {
+      z-index: 2.5; /* main silk body, behind characters */
+    }
+
+    .ribbon-back-svg,
+    .ribbon-mid-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* Premium dynamic displacement with optimized keyframes */
+    .ribbon-back-svg {
+      animation: silk-float-back 32s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+    }
+
+    .ribbon-mid-svg {
+      animation: silk-float-mid 38s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+      filter: url(#silk-displacement) drop-shadow(0 0 15px rgba(230, 57, 70, 0.22)); /* Soft volumetric glow */
+      will-change: transform, filter;
+    }
+
+    /* Specular highlights animate asynchronously inside the SVG to simulate moving silk luster */
+    .specular-shine-layer {
+      animation: silk-highlight-shimmer 18s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes silk-float-back {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+      33% { transform: translate3d(-12px, 8px, 0) scale(1.005) rotate(-0.2deg); }
+      66% { transform: translate3d(6px, -10px, 0) scale(0.995) rotate(0.15deg); }
+    }
+
+    @keyframes silk-float-mid {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+      33% { transform: translate3d(14px, -12px, 0) scale(0.993) rotate(0.15deg); }
+      66% { transform: translate3d(-8px, 6px, 0) scale(1.007) rotate(-0.1deg); }
+    }
+
+    @keyframes silk-highlight-shimmer {
+      0%, 100% { transform: translate3d(-4px, 2px, 0) scale(1.002); opacity: 0.8; }
+      50% { transform: translate3d(4px, -2px, 0) scale(0.998); opacity: 1; }
+    }
+
+    /* ==========================================
+       Layer 4: Particle Layer (Fixed Atmospheric Depth)
+       ========================================== */
+    #particle-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* ==========================================
+       Layer 5: Character Layer (Raw & Unboxed)
+       ========================================== */
+    .character-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .character-image {
+      position: absolute;
+      display: block;
+      height: auto;
+      will-change: transform;
+    }
+
+    .character-image.boy {
+      top: 5vh;
+      right: var(--boy-right-offset);
+      width: 30vw;
+      max-width: 480px;
+      min-width: 290px;
+    }
+
+    .character-image.girl {
+      bottom: 155vh; 
+      left: var(--girl-left-offset);
+      width: 28vw;
+      max-width: 450px;
+      min-width: 270px;
+    }
+
+    /* ==========================================
+       Layer 6: Foreground Petals (Atmospheric Particles)
+       ========================================== */
+    .foreground-petals {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .petal {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.7;
+      animation: drift 22s linear infinite;
+    }
+
+    @keyframes drift {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.65;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translate3d(-180px, 900px, 0) rotate(320deg);
+        opacity: 0;
+      }
+    }
+
+    /* ==========================================
+       Layer 7: Typography & Narrative (Cinematic Pacing)
+       ========================================== */
+    .narrative-content {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 8%;
+    }
+
+    .narrative-passage {
+      position: absolute;
+      width: 100%;
+      max-width: 750px;
+      text-align: center;
+      opacity: 0;
+      transform: translate3d(0, 40px, 0);
+      transition: opacity 2.2s cubic-bezier(0.16, 1, 0.3, 1), 
+                  transform 2.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .passage-1 { top: 68vh; left: 10%; text-align: left; }
+    .passage-2 { top: 135vh; }
+    .passage-3 { top: 195vh; }
+    .passage-4 { top: 255vh; right: 10%; text-align: right;}
+
+    .narrative-passage.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .poetry-line {
+      font-size: 1.7rem;
+      font-weight: 400;
+      line-height: 2.1;
+      letter-spacing: 0.08em;
+    }
+
+    /* Dynamic Typography Colors (Readability Focus) */
+    .warm-accent {
+      color: #1e150e; /* Darkened for rich, pristine contrast on bright daytime gold background */
+      text-shadow: 
+        0 1px 2px rgba(255, 253, 242, 0.95), 
+        0 0 10px rgba(255, 220, 163, 0.5), 
+        0 0 20px rgba(255, 167, 133, 0.35); /* Multi-layered warm daylight halo */
+    }
+    
+    .blend-accent {
+      color: #10121d; /* Slightly deeper tone for clean periwinkle twilight contrast */
+      text-shadow: 
+        0 1px 2px rgba(255, 253, 242, 0.85), 
+        0 0 10px rgba(255, 190, 180, 0.5), 
+        0 0 20px rgba(204, 135, 184, 0.35); /* Transitionary pastel pink-indigo halo */
+    }
+
+    .night-accent {
+      color: #fffdf2;
+      text-shadow: 
+        0 0 5px rgba(255, 253, 242, 0.45), 
+        0 0 15px rgba(255, 117, 143, 0.3), 
+        0 2px 10px rgba(6, 8, 16, 0.95), 
+        0 4px 22px rgba(6, 8, 16, 0.85); /* Deep candlelight sunset bloom backing with rich dark night-sky shielding */
+    }
+
+    /* ==========================================
+       The Climactic End - Birthday Reveal Only
+       ========================================== */
+    .climax-container {
+      position: absolute;
+      top: 310vh; 
+      left: 50%;
+      transform: translate3d(-50%, 30px, 0);
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 3.5s cubic-bezier(0.16, 1, 0.3, 1), 
+                  transform 3.5s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 8;
+    }
+
+    .climax-container.reveal {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    .birthday-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 2.4rem;
+      font-weight: 300;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: #fffdf2;
+      margin-bottom: 28px;
+      text-shadow: 
+        0 0 8px rgba(255, 253, 242, 0.6), 
+        0 0 22px rgba(255, 117, 143, 0.45), 
+        0 2px 15px rgba(6, 8, 16, 0.9), 
+        0 5px 35px rgba(6, 8, 16, 0.85); /* Premium glowing rose/sunset bloom */
+    }
+
+    .birthday-subtext {
+      font-size: 1.3rem;
+      line-height: 2.2;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      color: #fffdf2;
+      opacity: 0.85; /* Refined for elegant separation */
+      max-width: 520px;
+      font-style: italic;
+      text-shadow: 
+        0 0 6px rgba(255, 253, 242, 0.35), 
+        0 0 15px rgba(255, 117, 143, 0.25), 
+        0 2px 10px rgba(6, 8, 16, 0.95), 
+        0 4px 20px rgba(6, 8, 16, 0.85);
+    }
+
+    /* ==========================================
+       Interactive Classical Envelope & Handwritten Letter
+       ========================================== */
+    .envelope-section {
+      position: absolute;
+      top: 365vh; 
+      left: 50%;
+      transform: translate3d(-50%, 40px, 0);
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 10;
+      opacity: 0;
+      transition: opacity 3s cubic-bezier(0.16, 1, 0.3, 1), 
+                  transform 3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .envelope-section.reveal {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 500px; 
+      height: 330px; 
+      margin-bottom: 60px;
+      perspective: 1500px; /* Provides depth for 3D flap rotation */
+    }
+
+    /* Khung phong bì bên ngoài */
+    .envelope {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #bfab8f; /* Antique paper stock background */
+      border-radius: 4px;
+      box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.45), 
+        0 20px 50px rgba(0, 0, 0, 0.35),
+        inset 0 0 40px rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.2, 1), box-shadow 0.6s ease;
+    }
+
+    .envelope:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.55), 
+        0 30px 65px rgba(0, 0, 0, 0.45);
+    }
+
+    .envelope.opened:hover {
+      transform: none; /* Disable tactile tilt on hover once envelope is active */
+    }
+
+    /* Nắp phong bì phía trên */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 166px;
+      transform-origin: top;
+      transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), z-index 0.3s;
+      z-index: 4;
+      border: none !important;
+      background: none !important;
+    }
+
+    /* Thân túi phong bì che mặt trước */
+    .envelope-pocket {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 330px;
+      z-index: 3;
+      border: none !important;
+      background: none !important;
+    }
+
+    /* Dấu sáp niêm phong đỏ (Wax Seal) - Upgraded 3D Molten Aesthetics */
+    .wax-seal {
+      position: absolute;
+      top: 140px; 
+      left: calc(50% - 28px);
+      width: 56px;
+      height: 56px;
+      background: radial-gradient(circle at 35% 35%, #9d0208 0%, #6a040f 60%, #37000c 100%);
+      border-radius: 51% 49% 53% 47% / 48% 52% 49% 51%; /* Organic, uneven molten shape */
+      box-shadow: 
+        0 4px 10px rgba(0, 0, 0, 0.4), 
+        inset -3px -3px 8px rgba(0, 0, 0, 0.6), 
+        inset 3px 3px 6px rgba(255, 255, 255, 0.25);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease;
+      border: 1px solid #37000c;
+    }
+
+    .wax-seal::before {
+      content: '';
+      position: absolute;
+      top: -3px; left: -3px; right: -3px; bottom: -3px;
+      border-radius: 53% 47% 52% 48% / 47% 53% 48% 52%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* Handcrafted Parchment Paper Sheet - Archival Museum Aesthetics */
+    .letter-sheet {
+      position: absolute;
+      top: 10px;
+      left: 15px;
+      width: 470px;
+      height: 310px;
+      background: 
+        /* Fold overlays */
+        linear-gradient(to bottom, 
+          transparent 32.5%, 
+          rgba(100, 70, 40, 0.08) 33%, 
+          rgba(255, 255, 255, 0.15) 33.3%, 
+          transparent 33.8%,
+          transparent 65.8%, 
+          rgba(100, 70, 40, 0.08) 66.3%, 
+          rgba(255, 255, 255, 0.15) 66.6%, 
+          transparent 67.1%
+        ),
+        /* Vertical center fold overlay */
+        linear-gradient(to right,
+          transparent 49.5%,
+          rgba(100, 70, 40, 0.05) 50%,
+          rgba(255, 255, 255, 0.1) 50.5%,
+          transparent 51%
+        ),
+        /* Coffee / aged paper stains */
+        radial-gradient(circle at 18% 28%, rgba(139, 90, 43, 0.12) 0%, rgba(139, 90, 43, 0.03) 40%, transparent 70%),
+        radial-gradient(circle at 82% 73%, rgba(110, 75, 35, 0.15) 0%, rgba(110, 75, 35, 0.04) 30%, transparent 60%),
+        radial-gradient(circle at 45% 52%, rgba(150, 110, 70, 0.08) 0%, rgba(150, 110, 70, 0.02) 50%, transparent 80%),
+        /* Burnt Edge Vignette */
+        radial-gradient(circle, rgba(254,251,241,0.2) 0%, rgba(244,231,202,0.45) 55%, rgba(210,181,140,0.7) 85%, rgba(139,101,65,0.92) 100%),
+        /* Fine paper grain simulation */
+        repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05), rgba(255,255,255,0.05) 1px, transparent 1px, transparent 2px),
+        #f5edd8;
+      border-radius: 8px 15px 12px 18px / 15px 10px 18px 12px; /* Irregular hand-cut paper outline */
+      box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.15),
+        inset 0 0 15px rgba(100, 70, 40, 0.25);
+      z-index: 2;
+      padding: 30px 25px;
+      overflow: hidden;
+      box-sizing: border-box;
+      transition: transform 1.4s cubic-bezier(0.25, 1, 0.2, 1), 
+                  z-index 0.4s, 
+                  height 1.4s cubic-bezier(0.25, 1, 0.2, 1), 
+                  width 1.4s cubic-bezier(0.25, 1, 0.2, 1), 
+                  left 1.4s cubic-bezier(0.25, 1, 0.2, 1),
+                  padding 1.4s cubic-bezier(0.25, 1, 0.2, 1),
+                  box-shadow 1.4s ease;
+    }
+
+    /* Decorative Corner Filigrees (SVGs) */
+    .corner-ornament {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0.7;
+    }
+    .corner-ornament.top-left {
+      top: 25px;
+      left: 25px;
+    }
+    .corner-ornament.bottom-right {
+      bottom: 25px;
+      right: 25px;
+    }
+
+    /* Faint circular Paris postmark stamp */
+    .antique-postmark {
+      position: absolute;
+      top: 40px;
+      right: 50px;
+      width: 95px;
+      height: 95px;
+      transform: rotate(12deg);
+      pointer-events: none;
+      z-index: 4;
+      filter: blur(0.3px);
+    }
+
+    /* Font chữ viết tay lãng mạn */
+    .letter-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.45rem; /* Tinh chỉnh từ 1.55rem để nội dung vừa khít và cân đối hơn */
+      line-height: 1.85; /* Khoảng cách dòng hoàn hảo */
+      color: #1a130c; /* Deep espresso vintage fountain pen ink color for maximum reading contrast */
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-shadow: 
+        0 0.5px 1px rgba(245, 237, 216, 0.95), 
+        0 0 4px rgba(255, 253, 242, 0.8), 
+        0.5px 0.5px 0px rgba(43, 30, 18, 0.15); /* Soft light paper-absorption bleed effect */
+    }
+
+    .letter-date {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 2.1rem;
+      color: #483422; /* Darker antique sepia */
+      letter-spacing: 0.05em;
+      text-shadow: 
+        0 0.5px 1px rgba(245, 237, 216, 0.95), 
+        0 0 4px rgba(255, 253, 242, 0.7);
+    }
+
+    .letter-salutation {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 3rem;
+      font-weight: normal;
+      color: #150d06; /* Dark crisp calligraphic core */
+      text-shadow: 
+        0 0.5px 1px rgba(245, 237, 216, 0.95), 
+        0 0 6px rgba(255, 253, 242, 0.85);
+    }
+
+    .letter-body-content {
+      text-align: justify;
+      text-indent: 2rem;
+    }
+    
+    .letter-body-content p {
+      margin-bottom: 0.8rem;
+    }
+
+    .letter-signature {
+      text-align: right;
+      font-family: 'Pinyon Script', cursive;
+      font-size: 2.5rem; /* Tối ưu kích cỡ chữ ký để không bị tràn dòng */
+      color: #150d06;
+      margin-right: 15px;
+      white-space: nowrap; /* BẮT BUỘC giữ chữ ký trên 1 dòng để không bao giờ bị cắt chữ "love" */
+      text-shadow: 
+        0 0.5px 1px rgba(245, 237, 216, 0.95), 
+        0 0 6px rgba(255, 253, 242, 0.85);
+    }
+
+    /* Hướng dẫn nhẹ nhàng đặt ở phía dưới lá thư, ngoài phong bì */
+    .envelope-hint {
+      position: absolute;
+      bottom: -45px; 
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: #fffdf2;
+      opacity: 0.75; /* Slightly brightened opacity for improved accessibility */
+      letter-spacing: 0.05em;
+      transition: opacity 0.4s ease;
+      animation: hint-breath 2.5s infinite ease-in-out;
+      pointer-events: none;
+      text-shadow: 
+        0 0 8px rgba(255, 253, 242, 0.45), 
+        0 2px 10px rgba(6, 8, 16, 0.9);
+    }
+
+    @keyframes hint-breath {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.85; }
+    }
+
+    /* ==========================================
+       CSS States: Khi ấn mở thư tay (Opened State)
+       ========================================== */
+    .envelope.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1; /* Transpose the flap behind the rising paper */
+    }
+
+    .envelope.opened .wax-seal {
+      opacity: 0;
+      transform: scale(0.6) translateY(50px);
+      pointer-events: none;
+    }
+
+    /* Thư trượt thẳng ra khỏi phong bì và mở rộng kích thước rộng hơn đáng kể */
+    .envelope.opened .letter-sheet {
+      transform: translateY(-840px) rotate(-1.5deg) scale(1.02) translateZ(50px);
+      z-index: 10;
+      width: 800px; /* Tăng nhẹ chiều rộng lên 800px để tránh chữ ký dài bị ngắt dòng */
+      height: 1020px; /* Tăng chiều cao lên 1020px tạo độ thông thoáng hoàn mỹ */
+      left: -150px; /* Căn giữa hoàn mỹ: (500 - 800) / 2 */
+      padding: 60px 75px 55px 75px; /* Khoảng đệm an toàn sang trọng */
+      box-shadow: 
+        0 35px 90px rgba(0, 0, 0, 0.65), 
+        0 15px 30px rgba(0, 0, 0, 0.3), 
+        inset 0 0 50px rgba(100, 70, 40, 0.35);
+      cursor: default;
+    }
+
+    .envelope.opened .letter-text {
+      opacity: 1;
+      transition-delay: 0.5s; 
+    }
+
+    .envelope.opened + .envelope-hint {
+      opacity: 0; 
+      pointer-events: none;
+    }
+
+    /* ==========================================
+       Floating Music Controller (Góc dưới bên phải)
+       ========================================== */
+    .music-controller {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 100;
+      background: rgba(6, 8, 16, 0.4);
+      border: 1px solid rgba(255, 253, 242, 0.12);
+      border-radius: 50%;
+      width: 46px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      color: rgba(255, 253, 242, 0.8);
+    }
+
+    .music-controller:hover {
+      background: rgba(255, 253, 242, 0.08);
+      border-color: rgba(255, 253, 242, 0.3);
+      transform: scale(1.05);
+      color: #fffdf2;
+      box-shadow: 0 0 15px rgba(255, 253, 242, 0.15);
+    }
+
+    .music-controller svg {
+      transition: transform 0.3s ease;
+    }
+
+    .music-controller:active svg {
+      transform: scale(0.9);
+    }
+
+    .music-controller.playing {
+      border-color: rgba(255, 253, 242, 0.4);
+      animation: gentle-pulse 2.5s infinite ease-in-out;
+    }
+
+    @keyframes gentle-pulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(255, 253, 242, 0.05); }
+      50% { box-shadow: 0 0 20px rgba(255, 253, 242, 0.18); }
+    }
+
+    /* ==========================================
+       Responsive Optimization
+       ========================================== */
+    @media (max-width: 1024px) {
+      .character-image.boy {
+        width: 38vw;
+        right: -3vw;
+      }
+      .character-image.girl {
+        width: 36vw;
+        left: -3vw;
+      }
+      .passage-1 { text-align: center; left: 0; }
+      .passage-4 { text-align: center; right: 0; }
+    }
+
+    /* Scaling controls for shorter desktop screens / laptops */
+    @media (min-width: 1025px) and (max-height: 1080px) {
+      .envelope.opened .letter-sheet {
+        width: 740px;
+        height: 900px;
+        left: -120px;
+        transform: translateY(-750px) rotate(-1deg);
+        padding: 50px 60px 45px 60px;
+      }
+      .letter-text {
+        font-size: 1.35rem;
+        line-height: 1.8;
+      }
+      .letter-signature {
+        font-size: 2.2rem;
+      }
+      .corner-ornament {
+        width: 60px;
+        height: 60px;
+      }
+    }
+
+    @media (min-width: 1025px) and (max-height: 900px) {
+      .envelope.opened .letter-sheet {
+        width: 700px;
+        height: 780px;
+        left: -100px;
+        transform: translateY(-650px) rotate(-1deg);
+        padding: 40px 50px 35px 50px;
+      }
+      .letter-text {
+        font-size: 1.25rem;
+        line-height: 1.7;
+      }
+      .letter-signature {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .cinematic-scroll {
+        height: 490vh; 
+      }
+      .poetry-line {
+        font-size: 1.4rem;
+      }
+      .birthday-heading {
+        font-size: 1.8rem;
+        letter-spacing: 0.3em;
+      }
+      .character-image.boy {
+        width: 50vw;
+        right: -5vw;
+        top: 6vh;
+      }
+      .character-image.girl {
+        width: 48vw;
+        left: -5vw;
+        bottom: 175vh;
+      }
+      
+      /* Mobile Fluid Responsive Scaling overrides */
+      .envelope-wrapper {
+        width: 320px;
+        height: 210px;
+      }
+      .envelope-flap {
+        width: 100%;
+        height: 105px;
+      }
+      .envelope-pocket {
+        width: 100%;
+        height: 210px;
+      }
+      .wax-seal {
+        top: 88px;
+        left: calc(50% - 21px);
+        width: 42px;
+        height: 42px;
+      }
+      .letter-sheet {
+        width: 300px;
+        height: 195px;
+        left: 10px;
+        top: 8px;
+        padding: 20px 15px;
+      }
+      .envelope.opened .letter-sheet {
+        transform: translateY(-510px) rotate(-0.5deg);
+        width: 340px; 
+        height: 595px; /* Full visual alignment without clipping */
+        left: -10px; 
+        padding: 30px 20px 25px 20px;
+        box-shadow: 
+          0 15px 45px rgba(0, 0, 0, 0.65), 
+          inset 0 0 30px rgba(100, 70, 40, 0.35);
+      }
+      .letter-text {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        text-shadow: 
+          0 0.5px 1px rgba(245, 237, 216, 0.95), 
+          0 0 2px rgba(255, 253, 242, 0.7); /* Reduced glow on mobile sizes to stay ultra-sharp */
+      }
+      .letter-date {
+        font-size: 1.3rem;
+      }
+      .letter-salutation {
+        font-size: 1.8rem;
+      }
+      .letter-signature {
+        font-size: 1.6rem;
+        margin-top: 5px;
+      }
+      .corner-ornament {
+        width: 40px;
+        height: 40px;
+        top: 15px;
+        left: 15px;
+      }
+      .corner-ornament.bottom-right {
+        bottom: 15px;
+        right: 15px;
+      }
+      .antique-postmark {
+        width: 55px;
+        height: 55px;
+        top: 20px;
+        right: 25px;
+      }
+      .envelope-hint {
+        bottom: -35px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Premium Ribbon & Envelope Assets (Gradients & Filters) -->
+  <svg style="position: absolute; width: 0; height: 0; overflow: hidden;" aria-hidden="true">
+    <defs>
+      <!-- ==========================================
+           Your Name Inspired Crimson & Sunset Red Gradients
+           ========================================== -->
+      
+      <!-- Segment 1: Sunlight Sky Region (Soft Golden-Peach Crimson Core) -->
+      <linearGradient id="fate-base-1" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffb3c1" /> <!-- Bright coral pink edge -->
+        <stop offset="25%" stop-color="#ff4d6d" /> <!-- Vibrant vermilion -->
+        <stop offset="50%" stop-color="#c9184a" /> <!-- Luminous scarlet core -->
+        <stop offset="75%" stop-color="#a4133c" /> <!-- Deep crimson fold -->
+        <stop offset="100%" stop-color="#590d22" /> <!-- Subsurface dark burgundy shadow -->
+      </linearGradient>
+      <linearGradient id="fate-back-1" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#a4133c" />
+        <stop offset="50%" stop-color="#800f2f" />
+        <stop offset="100%" stop-color="#590d22" />
+      </linearGradient>
+      <linearGradient id="fate-highlight-1" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+        <stop offset="35%" stop-color="#ffdca3" stop-opacity="0.75" /> <!-- Ambient golden specular light -->
+        <stop offset="75%" stop-color="#ff758f" stop-opacity="0.2" />
+        <stop offset="100%" stop-color="#ff758f" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="fate-shadow-1" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#3c0919" stop-opacity="0.6" />
+        <stop offset="100%" stop-color="#3c0919" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="fate-rim-1" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+        <stop offset="50%" stop-color="#ffdca3" stop-opacity="0.5" />
+        <stop offset="100%" stop-color="#ff758f" stop-opacity="0.1" />
+      </linearGradient>
+
+      <!-- Segment 2: Twilight Sky Region (Intense Pure Scarlet & Deep Rose Magentas) -->
+      <linearGradient id="fate-base-2" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ff4d6d" /> <!-- Pure glowing scarlet -->
+        <stop offset="25%" stop-color="#c9184a" /> <!-- Rich deep red -->
+        <stop offset="50%" stop-color="#ff758f" /> <!-- Luminous translucent center -->
+        <stop offset="75%" stop-color="#a4133c" /> <!-- Rich crimson wine folds -->
+        <stop offset="100%" stop-color="#3c0919" /> <!-- Dark purple-burgundy shadow -->
+      </linearGradient>
+      <linearGradient id="fate-back-2" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#800f2f" />
+        <stop offset="100%" stop-color="#3c0919" />
+      </linearGradient>
+      <linearGradient id="fate-highlight-2" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff0f3" stop-opacity="0.95" />
+        <stop offset="40%" stop-color="#ff85a1" stop-opacity="0.75" /> <!-- Rose magenta sheen -->
+        <stop offset="80%" stop-color="#c9184a" stop-opacity="0.1" />
+        <stop offset="100%" stop-color="#c9184a" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="fate-shadow-2" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1a0005" stop-opacity="0.65" />
+        <stop offset="100%" stop-color="#1a0005" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="fate-rim-2" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.75" />
+        <stop offset="50%" stop-color="#ff85a1" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="#a4133c" stop-opacity="0.15" />
+      </linearGradient>
+
+      <!-- Segment 3: Moonlight Sky Region (Cosmic Deep Crimson & Cool Blue Rim Reflections) -->
+      <linearGradient id="fate-base-3" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#a4133c" /> <!-- Rich crimson -->
+        <stop offset="25%" stop-color="#ff4d6d" /> <!-- Glowing fate thread central core -->
+        <stop offset="50%" stop-color="#c9184a" /> <!-- Saturated red highlight -->
+        <stop offset="70%" stop-color="#800f2f" /> <!-- Dark wine depth -->
+        <stop offset="88%" stop-color="#48cae4" /> <!-- Cool twilight-sky blue ambient rim reflection -->
+        <stop offset="100%" stop-color="#0096c7" /> <!-- Sky-reflected cyan rim light -->
+      </linearGradient>
+      <linearGradient id="fate-back-3" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#590d22" />
+        <stop offset="100%" stop-color="#1a0005" />
+      </linearGradient>
+      <linearGradient id="fate-highlight-3" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff0f3" stop-opacity="0.95" />
+        <stop offset="35%" stop-color="#ff85a1" stop-opacity="0.7" />
+        <stop offset="75%" stop-color="#90e0ef" stop-opacity="0.5" /> <!-- Moonlit cool sheen -->
+        <stop offset="100%" stop-color="#90e0ef" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="fate-shadow-3" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0a0002" stop-opacity="0.75" />
+        <stop offset="100%" stop-color="#0a0002" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="fate-rim-3" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8" />
+        <stop offset="40%" stop-color="#90e0ef" stop-opacity="0.6" />
+        <stop offset="80%" stop-color="#c9184a" stop-opacity="0.2" />
+        <stop offset="100%" stop-color="#0096c7" stop-opacity="0.1" />
+      </linearGradient>
+
+      <!-- Premium Silk Diagonal Weave Texture Pattern -->
+      <pattern id="silk-weave" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+        <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(255, 230, 235, 0.12)" stroke-width="0.8" />
+        <line x1="0" y1="0" x2="8" y2="0" stroke="rgba(255, 100, 120, 0.08)" stroke-width="0.5" />
+        <path d="M 0,4 Q 4,0 8,4" fill="none" stroke="rgba(255, 255, 255, 0.1)" stroke-width="0.4" />
+      </pattern>
+
+      <!-- Advanced Micro Displacement Filter (Organic Fabric Edges) -->
+      <filter id="silk-displacement" x="-10%" y="-10%" width="120%" height="120%">
+        <!-- Multi-octave turbulence for ultra-realistic fabric weave boundaries and natural micro-waviness -->
+        <feTurbulence type="fractalNoise" baseFrequency="0.008" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <!-- Antique Linen Envelope Gradients -->
+      <linearGradient id="envelope-flap-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#cbb596" />
+        <stop offset="100%" stop-color="#ab9370" />
+      </linearGradient>
+      <linearGradient id="envelope-left-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#dfcfb5" />
+        <stop offset="100%" stop-color="#bda482" />
+      </linearGradient>
+      <linearGradient id="envelope-right-grad" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#dfcfb5" />
+        <stop offset="100%" stop-color="#bda482" />
+      </linearGradient>
+      <linearGradient id="envelope-bottom-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+        <stop offset="0%" stop-color="#e6d8c0" />
+        <stop offset="100%" stop-color="#caaf89" />
+      </linearGradient>
+
+      <!-- Deep Atmospheric Blur Filters -->
+      <filter id="ribbon-glow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="14" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+      <filter id="shadow-blur" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="35" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Layer 4: Particle Layer -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Background Music Element -->
+  <audio id="bg-music" src="music.mp3" loop></audio>
+
+  <!-- Floating Music Play/Pause Button -->
+  <div class="music-controller" id="music-btn" title="Âm thanh bầu trời">
+    <svg class="play-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+      <path d="M8,5.14V19.14L19,12.14L8,5.14Z" />
+    </svg>
+    <svg class="pause-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="display: none;">
+      <path d="M14,19H18V5H14M6,19H10V5H6V19Z" />
+    </svg>
+  </div>
+
+  <div class="cinematic-scroll">
+    
+    <!-- Layer 2: Atmospheric Clouds -->
+    <div class="cloud-layer">
+      <div class="cloud-puff cloud-gold"></div>
+      <div class="cloud-puff cloud-sunset"></div>
+      <div class="cloud-puff cloud-navy"></div>
+    </div>
+
+    <!-- Layer 3: Dynamic Multi-Layer Silk Ribbon (Woven Stack) -->
+    <!-- Ribbon Back Depth (z-index: 2) -->
+    <div class="ribbon-container back">
+      <svg class="ribbon-back-svg" viewBox="0 0 1440 4400" preserveAspectRatio="none">
+        <!-- Ambient Dropshadow of Ribbon Paths Cast onto Sky - Elevated with warm wine-colored shadow bleeding -->
+        <path d="M 1440,-80 
+                 C 1360,120 1160,330 900,480 
+                 C 670,610 480,730 410,910 
+                 C 360,1030 380,1150 480,1210" 
+              fill="none" stroke="#3a0c11" stroke-width="70" opacity="0.22" filter="url(#shadow-blur)" />
+        <path d="M 490,1195 
+                 C 600,1250 800,1220 980,1310 
+                 C 1190,1410 1300,1600 1270,1810 
+                 C 1240,2010 1030,2200 800,2290" 
+              fill="none" stroke="#3a0c11" stroke-width="80" opacity="0.18" filter="url(#shadow-blur)" />
+        <path d="M 805,2270 
+                 C 650,2360 450,2500 360,2700 
+                 C 280,2900 290,3130 410,3280" 
+              fill="none" stroke="#22050b" stroke-width="75" opacity="0.2" filter="url(#shadow-blur)" />
+        
+        <!-- Backside Fold/Underside of twists - Texture mapped -->
+        <path d="M 480,1210 C 440,1150 410,1050 440,950 C 490,790 660,670 890,540 Z" fill="url(#fate-back-1)" opacity="0.88" />
+        <path d="M 480,1210 C 440,1150 410,1050 440,950 C 490,790 660,670 890,540 Z" fill="url(#silk-weave)" opacity="0.22" style="mix-blend-mode: overlay;" />
+        
+        <path d="M 1270,1830 C 1240,2030 1030,2220 800,2310 C 730,2340 650,2310 610,2250 Z" fill="url(#fate-back-2)" opacity="0.88" />
+        <path d="M 1270,1830 C 1240,2030 1030,2220 800,2310 C 730,2340 650,2310 610,2250 Z" fill="url(#silk-weave)" opacity="0.22" style="mix-blend-mode: overlay;" />
+        
+        <path d="M 360,2740 C 280,2940 290,3170 410,3320 C 350,3350 280,3300 250,3200 Z" fill="url(#fate-back-3)" opacity="0.88" />
+        <path d="M 360,2740 C 280,2940 290,3170 410,3320 C 350,3350 280,3300 250,3200 Z" fill="url(#silk-weave)" opacity="0.22" style="mix-blend-mode: overlay;" />
+      </svg>
+    </div>
+
+    <!-- Ribbon Mid Depth (z-index: 2.5 - Multi-layered Satin Sheen) -->
+    <div class="ribbon-container mid">
+      <svg class="ribbon-mid-svg" viewBox="0 0 1440 4400" preserveAspectRatio="none">
+        
+        <!-- ==================== Segment 1: Sunlight Main Weave ==================== -->
+        <!-- Atmosphere bounce light stroke -->
+        <path d="M 1440,-100 C 1340,120 1140,330 880,480 C 650,610 460,730 390,910 C 340,1030 360,1150 480,1210" 
+              fill="none" stroke="#ff758f" stroke-width="15" opacity="0.2" filter="url(#shadow-blur)" />
+        
+        <!-- Base ribbon path (High luster gradient) -->
+        <path d="M 1440,-100 
+                 C 1340,120 1140,330 880,480 
+                 C 650,610 460,730 390,910 
+                 C 340,1030 360,1150 480,1210 
+                 L 510,1170 
+                 C 420,1120 400,1030 440,930 
+                 C 500,770 680,650 910,520 
+                 C 1160,370 1350,170 1440,-50 Z" 
+              fill="url(#fate-base-1)" />
+        
+        <!-- Linen/Silk Diagonal Texture Overlay -->
+        <path d="M 1440,-100 
+                 C 1340,120 1140,330 880,480 
+                 C 650,610 460,730 390,910 
+                 C 340,1030 360,1150 480,1210 
+                 L 510,1170 
+                 C 420,1120 400,1030 440,930 
+                 C 500,770 680,650 910,520 
+                 C 1160,370 1350,170 1440,-50 Z" 
+              fill="url(#silk-weave)" opacity="0.25" style="mix-blend-mode: overlay;" />
+
+        <!-- Specular Highlight Core Line -->
+        <path d="M 1440,-100 
+                 C 1340,120 1140,330 880,480 
+                 C 760,550 640,630 550,730 
+                 C 630,650 740,580 870,510 
+                 C 1120,370 1310,170 1410,-100 Z" 
+              fill="url(#fate-shadow-1)" opacity="0.32" style="mix-blend-mode: multiply;" />
+        <path d="M 1430,-100 
+                 C 1350,110 1150,310 890,465 
+                 C 660,595 470,715 400,895" 
+              fill="none" stroke="url(#fate-highlight-1)" stroke-width="7.5" opacity="0.9" filter="url(#ribbon-glow)" class="specular-shine-layer" />
+
+        <!-- 3D folded edge rim light overlay -->
+        <path d="M 1440,-98 C 1342,118 1142,328 882,478 C 652,608 462,728 392,908" 
+              fill="none" stroke="url(#fate-rim-1)" stroke-width="1.2" opacity="0.65" style="mix-blend-mode: overlay;" />
+
+        <!-- ==================== Segment 2: Twilight Main Weave ==================== -->
+        <!-- Atmosphere bounce light stroke -->
+        <path d="M 480,1210 C 600,1270 800,1240 980,1330 C 1190,1430 1300,1620 1270,1830" 
+              fill="none" stroke="#ff4d6d" stroke-width="16" opacity="0.18" filter="url(#shadow-blur)" />
+
+        <path d="M 480,1210 
+                 C 600,1270 800,1240 980,1330 
+                 C 1190,1430 1300,1620 1270,1830 
+                 C 1240,2030 1030,2220 800,2310 
+                 L 815,2265 
+                 C 1030,2180 1220,2000 1245,1810 
+                 C 1270,1620 1170,1450 970,1360 
+                 C 800,1280 610,1300 500,1235 Z" 
+              fill="url(#fate-base-2)" />
+        
+        <!-- Texture Mapping -->
+        <path d="M 480,1210 
+                 C 600,1270 800,1240 980,1330 
+                 C 1190,1430 1300,1620 1270,1830 
+                 C 1240,2030 1030,2220 800,2310 
+                 L 815,2265 
+                 C 1030,2180 1220,2000 1245,1810 
+                 C 1270,1620 1170,1450 970,1360 
+                 C 800,1280 610,1300 500,1235 Z" 
+              fill="url(#silk-weave)" opacity="0.25" style="mix-blend-mode: overlay;" />
+
+        <path d="M 480,1210 
+                 C 600,1270 740,1250 880,1310 
+                 C 760,1270 630,1280 480,1210 Z" 
+              fill="url(#fate-shadow-2)" opacity="0.4" style="mix-blend-mode: multiply;" />
+        <path d="M 495,1220 
+                 C 615,1280 810,1250 990,1340 
+                 C 1195,1440 1285,1625 1255,1820" 
+              fill="none" stroke="url(#fate-highlight-2)" stroke-width="8" opacity="0.85" filter="url(#ribbon-glow)" class="specular-shine-layer" />
+              
+        <!-- Edge Thickness shadow & highlights -->
+        <path d="M 482,1212 C 602,1272 802,1242 982,1332 C 1192,1432 1302,1622 1272,1822" 
+              fill="none" stroke="url(#fate-rim-2)" stroke-width="1" opacity="0.6" style="mix-blend-mode: overlay;" />
+
+        <!-- ==================== Segment 3: Moonlight Main Weave ==================== -->
+        <!-- Atmosphere bounce light stroke -->
+        <path d="M 800,2310 C 650,2400 450,2540 360,2740 C 280,2940 290,3170 410,3320" 
+              fill="none" stroke="#c9184a" stroke-width="15" opacity="0.22" filter="url(#shadow-blur)" />
+
+        <path d="M 800,2310 
+                 C 650,2400 450,2540 360,2740 
+                 C 280,2940 290,3170 410,3320 
+                 C 530,3470 730,3520 900,3470 
+                 L 890,3420 
+                 C 730,3470 550,3420 440,3280 
+                 C 330,3140 320,2930 390,2750 
+                 C 470,2560 660,2430 805,2300 Z" 
+              fill="url(#fate-base-3)" />
+        
+        <!-- Texture Mapping -->
+        <path d="M 800,2310 
+                 C 650,2400 450,2540 360,2740 
+                 C 280,2940 290,3170 410,3320 
+                 C 530,3470 730,3520 900,3470 
+                 L 890,3420 
+                 C 730,3470 550,3420 440,3280 
+                 C 330,3140 320,2930 390,2750 
+                 C 470,2560 660,2430 805,2300 Z" 
+              fill="url(#silk-weave)" opacity="0.25" style="mix-blend-mode: overlay;" />
+
+        <path d="M 800,2310 
+                 C 650,2400 520,2500 440,2620 
+                 C 500,2530 620,2440 800,2310 Z" 
+              fill="url(#fate-shadow-3)" opacity="0.45" style="mix-blend-mode: multiply;" />
+        <path d="M 780,2325 
+                 C 635,2415 440,2555 350,2755 
+                 C 275,2955 285,3165 400,3305" 
+              fill="none" stroke="url(#fate-highlight-3)" stroke-width="7" opacity="0.9" filter="url(#ribbon-glow)" class="specular-shine-layer" />
+
+        <path d="M 782,2327 C 637,2417 442,2557 352,2757 C 277,2957 287,3167 402,3307" 
+              fill="none" stroke="url(#fate-rim-3)" stroke-width="1.2" opacity="0.75" style="mix-blend-mode: overlay;" />
+      </svg>
+    </div>
+
+    <!-- Layer 6: Floating Foreground Petals -->
+    <div class="foreground-petals">
+      <!-- Petal 1: Golden Hour Light -->
+      <svg class="petal" style="top: 22%; left: 85%; width: 22px; height: 22px;" viewBox="0 0 24 24">
+        <path fill="#ffa785" d="M12,2 C12,2 19,8 19,13 C19,17.5 15.5,21 12,21 C8.5,21 5,17.5 5,13 C5,8 12,2 12,2 Z" />
+      </svg>
+      <!-- Petal 2: Mid-Sky Dream -->
+      <svg class="petal" style="top: 45%; left: 12%; width: 16px; height: 16px; animation-delay: 3s; animation-duration: 25s;" viewBox="0 0 24 24">
+        <path fill="#ffdca3" d="M12,2 C12,2 19,8 19,13 C19,17.5 15.5,21 12,21 C8.5,21 5,17.5 5,13 C5,8 12,2 12,2 Z" />
+      </svg>
+      <!-- Petal 3: Soft Daylight Drift -->
+      <svg class="petal" style="top: 68%; left: 75%; width: 19px; height: 19px; animation-delay: 6s; animation-duration: 18s;" viewBox="0 0 24 24">
+        <path fill="#ffccd5" d="M12,2 C12,2 19,8 19,13 C19,17.5 15.5,21 12,21 C8.5,21 5,17.5 5,13 C5,8 12,2 12,2 Z" />
+      </svg>
+    </div>
+
+    <!-- Layer 5: Character Layer (Clean raw images) -->
+    <div class="character-container">
+      <img src="images/boy.png" class="character-image boy" alt="">
+      <img src="images/girl.png" class="character-image girl" alt="">
+    </div>
+
+    <!-- Layer 7: Typography & Cinematic Story -->
+    <main class="narrative-content">
+      
+      <section class="narrative-passage passage-1">
+        <p class="poetry-line warm-accent">In a quiet world bathed in warm light,</p>
+        <p class="poetry-line warm-accent">the hours drifted slowly, in gentle solitude.</p>
+      </section>
+
+      <section class="narrative-passage passage-2">
+        <p class="poetry-line blend-accent">While far below, beneath a sea of stars,</p>
+        <p class="poetry-line blend-accent">another watched the silver moon climb high.</p>
+      </section>
+
+      <section class="narrative-passage passage-3">
+        <p class="poetry-line night-accent">Neither was searching for an escape.</p>
+        <p class="poetry-line night-accent">Neither was missing.</p>
+      </section>
+
+      <section class="narrative-passage passage-4">
+        <p class="poetry-line night-accent">But slowly, almost imperceptibly...</p>
+        <p class="poetry-line night-accent" style="text-shadow: 0 0 20px rgba(255,253,242,0.45); font-weight: 500;">the horizon began to merge.</p>
+      </section>
+
+      <!-- Climactic Ending & Birthday Message (Separate Area) -->
+      <section class="climax-container" id="climax">
+        <h1 class="birthday-heading">Happy Birthday</h1>
+        <p class="birthday-subtext">
+          Two completely different worlds,<br>
+          one beautifully shared sky.
+        </p>
+      </section>
+
+      <!-- Classical Interactive Envelope & Handwritten Letter -->
+      <section class="envelope-section" id="envelope-section">
+        <div class="envelope-wrapper">
+          <div class="envelope" id="envelope">
+            <!-- Top Envelope Flap (Embellished with 3D SVG Shape) -->
+            <div class="envelope-flap">
+              <svg viewBox="0 0 500 166" preserveAspectRatio="none" style="width: 100%; height: 100%; display: block; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.2));">
+                <polygon points="0,0 500,0 250,166" fill="url(#envelope-flap-grad)" />
+              </svg>
+            </div>
+
+            <!-- Main Envelope Body Pocket (Embellished with 3D SVG Triangles) -->
+            <div class="envelope-pocket">
+              <svg viewBox="0 0 500 330" preserveAspectRatio="none" style="width: 100%; height: 100%; display: block; position: absolute; bottom: 0; left: 0;">
+                <!-- Left Flap Fold -->
+                <polygon points="0,0 250,165 0,330" fill="url(#envelope-left-grad)" />
+                <!-- Right Flap Fold -->
+                <polygon points="500,0 250,165 500,330" fill="url(#envelope-right-grad)" />
+                <!-- Bottom Fold covering front pocket -->
+                <polygon points="0,330 500,330 250,165" fill="url(#envelope-bottom-grad)" />
+              </svg>
+            </div>
+
+            <!-- Tucked Aged Parchment Sheet (Taller, wider, beautifully crinkled) -->
+            <div class="letter-sheet">
+              <!-- Vintage Corner Filigrees -->
+              <svg class="corner-ornament top-left" viewBox="0 0 100 100">
+                <path d="M10,10 C30,15 45,30 50,50 C40,45 25,40 10,10 Z M10,10 C15,30 30,45 50,50 C45,40 40,25 10,10 Z M10,35 C20,35 30,45 35,55 M35,10 C35,20 45,30 55,35" fill="none" stroke="#6b4c30" stroke-width="1.5" opacity="0.18" />
+              </svg>
+              <svg class="corner-ornament bottom-right" viewBox="0 0 100 100">
+                <path d="M90,90 C70,85 55,70 50,50 C60,55 75,60 90,90 Z M90,90 C85,70 70,55 50,50 C55,60 60,75 90,90 Z M90,65 C80,65 70,55 65,45 M65,90 C65,80 55,70 45,65" fill="none" stroke="#6b4c30" stroke-width="1.5" opacity="0.18" />
+              </svg>
+
+              <!-- Antique French postmark stamp -->
+              <div class="antique-postmark">
+                <svg viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="45" fill="none" stroke="#8b2635" stroke-width="1.2" stroke-dasharray="4,2" opacity="0.25" />
+                  <circle cx="60" cy="60" r="41" fill="none" stroke="#8b2635" stroke-width="0.8" opacity="0.2" />
+                  <path d="M25,60 Q60,35 95,60 M25,70 Q60,45 95,70" fill="none" stroke="#8b2635" stroke-width="0.8" opacity="0.15" />
+                  <text x="60" y="52" font-family="'Cormorant Garamond', serif" font-size="8" text-anchor="middle" fill="#8b2635" font-weight="bold" opacity="0.3" letter-spacing="1">POSTE SPECIAL</text>
+                  <text x="60" y="65" font-family="'Cormorant Garamond', serif" font-size="8.5" text-anchor="middle" fill="#8b2635" font-weight="bold" opacity="0.3" letter-spacing="1">10.07.2026</text>
+                  <text x="60" y="75" font-family="'Cormorant Garamond', serif" font-size="7" text-anchor="middle" fill="#8b2635" opacity="0.2" letter-spacing="0.5">VALEUR DECLAREE</text>
+                </svg>
+              </div>
+
+              <!-- Romantic Handwritten Letter Text -->
+              <div class="letter-text">
+                <p class="letter-date">10/7/2026</p>
+                <p class="letter-salutation">Thương nhớ gửi Rian,</p>
+                <div class="letter-body-content">
+                  <p>Có lẽ tụi mình vốn thuộc về hai nửa thế giới rất khác nhau. Một đứa hướng ngoại, học kỹ thuật nên đôi khi có phần khô khan, quen nhìn mọi thứ bằng lý trí; một người lại sống nội tâm, yêu sự bình yên và luôn trân trọng những điều nhỏ bé cùng những giá trị cảm xúc.</p>
+                  <p>Nghe thì có vẻ chẳng hợp nhau lắm, vậy mà bằng một cách nào đó, tụi mình vẫn gặp được nhau, rồi từng chút một trở thành một phần trong cuộc sống của đối phương. Chính cậu đã khiến tớ nhận ra rằng khác biệt không phải là khoảng cách, mà là cơ hội để yêu thương và thấu hiểu nhau nhiều hơn.</p>
+                  <p>Cảm ơn cậu vì đã xuất hiện, vì đã luôn ở bên tớ, cùng tớ đi qua những ngày vui, những lúc mệt mỏi, và cả những điều bình thường nhất. Có cậu, thế giới của tớ dường như cũng dịu dàng và đẹp đẽ hơn rất nhiều. Chúc người tớ thương một tuổi mới thật bình an, hạnh phúc và luôn mỉm cười. Mong những điều tốt đẹp nhất sẽ luôn tìm đến cậu. Và mong rằng, sau này cũng như bây giờ, người đứng cạnh cậu vẫn sẽ là tớ.</p>
+                </div>
+                <p class="letter-signature">From VKhanhh with lots of love</p>
+              </div>
+            </div>
+
+            <!-- Deep Red Wax Seal with Raised Heart Emblem -->
+            <div class="wax-seal" id="wax-seal">
+              <svg viewBox="0 0 100 100" style="width: 75%; height: 75%; opacity: 0.8; filter: drop-shadow(1px 1px 1px rgba(0,0,0,0.5));">
+                <path d="M50,80 C50,80 15,55 15,35 C15,20 30,10 50,30 C70,10 85,20 85,35 C85,55 50,80 50,80 Z" fill="none" stroke="#37000c" stroke-width="4.5" stroke-linecap="round" />
+                <path d="M50,80 C50,80 15,55 15,35 C15,20 30,10 50,30 C70,10 85,20 85,35 C85,55 50,80 50,80 Z" fill="none" stroke="#ff85a1" stroke-width="1.2" stroke-linecap="round" opacity="0.25" transform="translate(1,1)" />
+              </svg>
+            </div>
+          </div>
+          <!-- Instruction Text -->
+          <div class="envelope-hint">Chạm nhẹ vào phong bì để mở thư</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // ==========================================
+    // Atmospheric Particle Engine
+    // ==========================================
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let particles = [];
+    const maxParticles = 85;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.reset(true);
+      }
+
+      reset(init = false) {
+        this.x = Math.random() * canvas.width;
+        this.y = init ? Math.random() * canvas.height : (Math.random() > 0.5 ? 0 : canvas.height);
+        this.size = Math.random() * 1.8 + 0.5;
+        this.vx = (Math.random() - 0.5) * 0.2;
+        this.vy = 0;
+        this.alpha = Math.random() * 0.4 + 0.1;
+        this.amplitude = Math.random() * 1.2 + 0.4;
+        this.frequency = Math.random() * 0.008 + 0.002;
+        this.offset = Math.random() * 100;
+      }
+
+      update(scrollProgress) {
+        const globalY = this.y + (scrollProgress * (canvas.height * 2.8));
+        const totalHeight = canvas.height * 3.8;
+        const normalizedY = globalY / totalHeight;
+
+        if (normalizedY < 0.45) {
+          this.vy = Math.random() * 0.18 + 0.12;
+          this.color = `rgba(255, 226, 180, ${this.alpha})`;
+        } else if (normalizedY > 0.55) {
+          this.vy = -(Math.random() * 0.18 + 0.12);
+          this.color = `rgba(168, 238, 245, ${this.alpha * 1.3})`;
+        } else {
+          this.vy = (Math.sin(Date.now() * 0.001 + this.offset) * 0.08);
+          this.color = `rgba(225, 220, 240, ${this.alpha})`;
+        }
+
+        this.x += this.vx + Math.sin(this.y * this.frequency + this.offset) * 0.04 * this.amplitude;
+        this.y += this.vy;
+
+        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+          this.reset(false);
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = this.size * 2.5;
+        ctx.shadowColor = this.color;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    for (let i = 0; i < maxParticles; i++) {
+      particles.push(new Particle());
+    }
+
+    // ==========================================
+    // Unified Motion & Scroll Parallax Controller
+    // ==========================================
+    let lastScrollY = 0;
+    let ticking = false;
+
+    function handleScrollEffects(scrollPos) {
+      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollProgress = scrollHeight > 0 ? scrollPos / scrollHeight : 0;
+
+      const boy = document.querySelector('.character-image.boy');
+      const girl = document.querySelector('.character-image.girl');
+      const clouds = document.querySelectorAll('.cloud-puff');
+      const rBack = document.querySelector('.ribbon-container.back');
+      const rMid = document.querySelector('.ribbon-container.mid');
+
+      if (boy) {
+        boy.style.transform = `translate3d(0, ${scrollPos * 0.06}px, 0)`;
+      }
+
+      if (girl) {
+        const triggerPoint = window.innerHeight * 1.8;
+        if (scrollPos > triggerPoint) {
+          const shiftValue = (scrollPos - triggerPoint) * -0.04;
+          girl.style.transform = `translate3d(0, ${shiftValue}px, 0)`;
+        } else {
+          girl.style.transform = `translate3d(0, 0, 0)`;
+        }
+      }
+
+      clouds.forEach((cloud, idx) => {
+        const factor = (idx + 1) * 0.05;
+        cloud.style.transform = `translate3d(0, ${scrollPos * factor}px, 0)`;
+      });
+
+      // Layered Ribbon Parallax speeds to establish deep perspective
+      if (rBack) {
+        rBack.style.transform = `translate3d(0, ${scrollPos * 0.03}px, 0)`;
+      }
+      if (rMid) {
+        rMid.style.transform = `translate3d(0, ${scrollPos * 0.05}px, 0)`;
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      lastScrollY = window.scrollY;
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          handleScrollEffects(lastScrollY);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    function runCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollProgress = scrollHeight > 0 ? window.scrollY / scrollHeight : 0;
+
+      particles.forEach(p => {
+        p.update(scrollProgress);
+        p.draw();
+      });
+
+      requestAnimationFrame(runCanvas);
+    }
+    runCanvas();
+
+    // ==========================================
+    // Intersection Observers (Sensory Transitions)
+    // ==========================================
+    const passageObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, {
+      root: null,
+      threshold: 0.12
+    });
+
+    document.querySelectorAll('.narrative-passage').forEach(passage => {
+      passageObserver.observe(passage);
+    });
+
+    const climaxContainer = document.getElementById('climax');
+    const climaxObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          climaxContainer.classList.add('reveal');
+        }
+      });
+    }, { threshold: 0.25 });
+
+    climaxObserver.observe(climaxContainer);
+
+    // Kích hoạt hiển thị phong bì thư ở sau cùng khi bắt đầu cuộn tới
+    const envelopeSection = document.getElementById('envelope-section');
+    const envelopeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          envelopeSection.classList.add('reveal');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    envelopeObserver.observe(envelopeSection);
+
+    // ==========================================
+    // Envelope Interactive Logic (Click to Open)
+    // ==========================================
+    const envelope = document.getElementById('envelope');
+    envelope.addEventListener('click', () => {
+      envelope.classList.toggle('opened');
+    });
+
+    // ==========================================
+    // Background Music Playback Logic
+    // ==========================================
+    const audio = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+    const playIcon = musicBtn.querySelector('.play-icon');
+    const pauseIcon = musicBtn.querySelector('.pause-icon');
+
+    audio.volume = 0.35;
+
+    musicBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().then(() => {
+          playIcon.style.display = 'none';
+          pauseIcon.style.display = 'block';
+          musicBtn.classList.add('playing');
+        }).catch(err => {
+          console.log("Autoplay was prevented. User gesture required.");
+        });
+      } else {
+        audio.pause();
+        playIcon.style.display = 'block';
+        pauseIcon.style.display = 'none';
+        musicBtn.classList.remove('playing');
+      }
+    });
+  </script>
+</body>
+</html>
